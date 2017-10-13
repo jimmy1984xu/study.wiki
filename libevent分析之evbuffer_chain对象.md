@@ -51,3 +51,5 @@ evbuffer_chain_free(struct evbuffer_chain *chain)
 要点：
 * refcnt减为0时才会被释放
 * 通过flags实现一种多态机制，chain可能是EVBUFFER_REFERENCE、EVBUFFER_FILESEGMENT、EVBUFFER_MULTICAST类型的，需要先调用它们自己的free接口。struct evbuffer_chain后面紧跟着特殊类型的头部，比如struct evbuffer_chain_reference。
+
+
