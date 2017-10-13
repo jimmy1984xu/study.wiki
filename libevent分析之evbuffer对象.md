@@ -33,3 +33,6 @@ struct evbuffer {
     struct bufferevent *parent;
 };
 ```
+### 关键行为
+#### evbuffer_add(struct evbuffer *buf, const void *data_in, size_t datlen)
+
