@@ -3,7 +3,8 @@
 ### 关键成员变量
 ```c
 struct evbuffer {
-//evbuffer包含一个evbuffer_chain链表，数据都是存储在各个evbuffer_chain中，evbuffer有三个指针：first，last和last_with_datap，分别
+//evbuffer包含一个evbuffer_chain链表，数据都是存储在各个evbuffer_chain中，
+//evbuffer有三个指针：first，last和last_with_datap，分别
 //指向evbuffer_chain列表的第一个元素，最后一个元素，以及有数据的最后一个元素；
     struct evbuffer_chain *first;
     struct evbuffer_chain *last;
