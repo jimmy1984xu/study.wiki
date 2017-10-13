@@ -35,5 +35,6 @@ struct evbuffer {
 ```
 ### 关键行为
 * evbuffer_new & evbuffer_free
-* evbuffer_add_xxx & evbuffer_remove
-
+* evbuffer_add_xxx & evbuffer_remove  用于app的写入和读取
+* evbuffer_read & evbuffer_write  用于套接字的读写
+* evbuffer_reserve_space & evbuffer_commit_space
