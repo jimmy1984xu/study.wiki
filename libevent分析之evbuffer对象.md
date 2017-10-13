@@ -35,13 +35,13 @@ struct evbuffer {
 ```
 ### 关键行为
 #### 多种类型的evbuffer_add接口
-evbuffer_add(struct evbuffer *buf, const void *data_in, size_t datlen)
-evbuffer_add_vprintf(struct evbuffer *buf, const char *fmt, va_list ap)
-evbuffer_add_printf(struct evbuffer *buf, const char *fmt, ...)
-evbuffer_add_reference(struct evbuffer *outbuf,
+* evbuffer_add(struct evbuffer *buf, const void *data_in, size_t datlen)
+* evbuffer_add_vprintf(struct evbuffer *buf, const char *fmt, va_list ap)
+* evbuffer_add_printf(struct evbuffer *buf, const char *fmt, ...)
+* evbuffer_add_reference(struct evbuffer *outbuf,
     const void *data, size_t datlen,
     evbuffer_ref_cleanup_cb cleanupfn, void *extra)
-evbuffer_add_file_segment(struct evbuffer *buf,
+* evbuffer_add_file_segment(struct evbuffer *buf,
     struct evbuffer_file_segment *seg, ev_off_t offset, ev_off_t length)
-evbuffer_add_file(struct evbuffer *buf, int fd, ev_off_t offset, ev_off_t length)
+* evbuffer_add_file(struct evbuffer *buf, int fd, ev_off_t offset, ev_off_t length)
 
