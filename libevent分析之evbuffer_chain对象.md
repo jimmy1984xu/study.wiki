@@ -50,6 +50,16 @@ evbuffer_chain_free(struct evbuffer_chain *chain)
 ```
 要点：
 * refcnt减为0时才会被释放
-* 通过flags实现一种多态机制，chain可能是EVBUFFER_REFERENCE、EVBUFFER_FILESEGMENT、EVBUFFER_MULTICAST类型的，需要先调用它们自己的free接口。struct evbuffer_chain后面紧跟着特殊类型的头部，比如struct evbuffer_chain_reference。
+* 通过flags实现一种多态机制，chain可能是EVBUFFER_REFERENCE、EVBUFFER_FILESEGMENT、EVBUFFER_MULTICAST类型的，需要先调用它们自己的free接口。
 
+### EVBUFFER_REFERENCE类型的evbuffer_chain对象
+参考evbuffer_add_reference，evbuffer_chain对象指向一块已经存在的内存。
 
+### EVBUFFER_SENDFILE类型的evbuffer_chain对象
+参考evbuffer_add_file，evbuffer_chain对象指向一个文件
+
+### EVBUFFER_MMAP类型的evbuffer_chain对象
+
+### EVBUFFER_FILESEGMENT类型的evbuffer_chain对象
+参考evbuffer_file_segment_new
+### EVBUFFER_MULTICAST类型的evbuffer_chain对象
