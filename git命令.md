@@ -1,5 +1,5 @@
 
-## 同步上游
+## 仓库同步
 一般上游的仓库会fork到自己的远端，然后再从自己的远端clone到本地。
   upstream  --fork-->  origin  --clone-->  local
 
